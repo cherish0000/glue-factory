@@ -1,0 +1,22 @@
+# Generated output
+roster.html
+glue_output.tmp
+
+# Raw packets (user-specific)
+packets/
+
+# Roster history (user-specific)
+roster_history.json
+roster_history.db
+
+# Launcher (user-specific)
+start.bat
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+Thumbs.db
+.DS_Store

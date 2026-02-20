@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roster</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow:auto}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#eee;width:1000px;min-width:1000px;max-width:1000px}
+.hdr{background:#16213e;padding:12px 20px;border-bottom:2px solid #e94560}
+.hdr h1{font-size:18px;display:inline}
+.hdr .cnt{color:#aab;font-size:13px;margin-left:10px}
+
+/* Filter panels */
+.panels{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:rgba(0,0,0,.2);border:1px solid #2a2a4a;border-radius:8px;padding:8px 10px}
+.panel h3{font-size:11px;color:#aab;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.frow{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:12px}
+.frow .fname{width:90px;color:#ccc}
+.frow input[type=number]{width:40px;background:#1a1a2e;border:1px solid #2a2a4a;color:#eee;padding:3px 4px;border-radius:4px;font-size:11px;text-align:center;-moz-appearance:textfield}
+.frow input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.frow input:focus{border-color:#e94560;outline:none}
+.frow .dash{color:#555}
+.frow.active .fname{color:#4ecca3;font-weight:600}
+
+/* Skill filter section */
+.search-wrap{position:relative}
+.search-wrap input[type=text]{background:#1a1a2e;border:1px solid #2a2a4a;color:#eee;padding:5px 8px;border-radius:6px;font-size:12px;width:220px;outline:none}
+.search-wrap input[type=text]:focus{border-color:#e94560}
+.dd{position:absolute;top:100%;left:0;width:300px;background:#16213e;border:1px solid #2a2a4a;border-radius:0 0 6px 6px;max-height:220px;overflow-y:auto;z-index:200;display:none}
+.dd.open{display:block}
+.dd .opt{padding:4px 10px;font-size:12px;cursor:pointer}
+.dd .opt:hover{background:#0f3460}
+.skill-filters{margin-top:6px}
+.sf-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:12px}
+.sf-row .fname{color:#ddc;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-row .rm{color:#e94560;cursor:pointer;font-weight:700;font-size:14px}
+.sf-row .rm:hover{opacity:.7}
+.sf-row input[type=number]{width:40px;background:#1a1a2e;border:1px solid #2a2a4a;color:#eee;padding:3px 4px;border-radius:4px;font-size:11px;text-align:center;-moz-appearance:textfield}
+.sf-row input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.sf-row input:focus{border-color:#e94560;outline:none}
+
+.chara-filters{margin-top:6px;display:flex;flex-wrap:wrap;gap:3px}
+.cf-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:rgba(78,204,163,.15);color:#4ecca3;padding:2px 8px;border-radius:10px}
+.cf-chip .rm{color:#e94560;cursor:pointer;font-weight:700;font-size:13px}
+.cf-chip .rm:hover{opacity:.7}
+
+/* Table */
+.wrap{padding:8px 16px 40px}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead th{background:#16213e;padding:7px 8px;text-align:center;border-bottom:2px solid #2a2a4a;font-size:12px;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+thead th:hover{color:#e94560}
+thead th.on{color:#e94560}
+tr.row-data td{border-bottom:none}
+tr.row-factors td{border-bottom:2px solid rgba(42,42,74,.6);padding-top:0;padding-bottom:6px}
+tr.row-data:hover td,tr.row-data:hover+tr.row-factors td{background:rgba(233,69,96,.06)}
+tr.row-factors:hover td{background:rgba(233,69,96,.06)}
+td{padding:5px 8px;vertical-align:top}
+.grade-S{color:#ffd700;font-weight:700}.grade-A{color:#50fa7b;font-weight:600}.grade-B{color:#8be9fd;font-weight:500}.grade-C{color:#aab}.grade-D{color:#555}
+td.n{text-align:center;font-variant-numeric:tabular-nums;color:#aab;width:50px}
+td.dt{font-size:11px;color:#aab;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center;padding-right:28px}
+.cn{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav-icon{color:#e94560;font-size:10px;margin-right:4px}
+.co{font-size:11px;color:#aab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{line-height:1.8}
+.t{padding:1px 6px;border-radius:8px;font-size:10px;white-space:nowrap;border:1px solid transparent;display:inline-block;margin:1px}
+.t.hi{border-color:#e94560;background:rgba(233,69,96,.18)}
+.t-stat{background:rgba(100,160,255,.15);color:#7ab8ff}
+.t-aptitude{background:rgba(255,110,170,.15);color:#ff8abe}
+.t-charuniq{background:rgba(80,210,120,.15);color:#5ed88a}
+.t-skill{background:rgba(255,255,255,.08);color:#ccc}
+.t-race{background:rgba(255,255,255,.08);color:#ccc}
+.t-unique{background:rgba(255,255,255,.08);color:#ccc}
+.t-event{background:rgba(255,255,255,.08);color:#ccc}
+.t-unknown{background:rgba(255,255,255,.08);color:#ccc}
+.s{font-size:9px;margin-right:1px}
+.t-stat .s{color:#7ab8ff}
+.t-aptitude .s{color:#ff8abe}
+.t-charuniq .s{color:#5ed88a}
+.t-skill .s,.t-race .s,.t-unique .s,.t-event .s,.t-unknown .s{color:#aaa}
+.frow2{display:flex;gap:10px}
+.fparents{flex-shrink:0;min-width:100px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.pname{font-size:10px;color:#aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.rl{font-size:9px;background:#533483;padding:1px 5px;border-radius:6px;margin-left:4px}
+.own{font-size:9px;color:#888}
+.nope{text-align:center;padding:30px;color:#aab}
+tr.dom.row-data td,tr.dom.row-factors td{opacity:.4}
+tr.dom.row-data:hover td,tr.dom.row-data:hover+tr.row-factors td{opacity:.75}
+.drop-badge{font-size:9px;background:#e94560;color:#fff;padding:1px 5px;border-radius:6px;margin-left:6px;font-weight:400;vertical-align:middle}
+.dup-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dup-panel label{font-size:11px;color:#aab}
+.dup-panel select{background:#1a1a2e;border:1px solid #2a2a4a;color:#eee;padding:3px 6px;border-radius:4px;font-size:11px}
+.dup-panel select:focus{border-color:#e94560;outline:none}
+.dup-panel .dup-cnt{font-size:11px;color:#aab}
+.dup-toggle{font-size:11px;cursor:pointer;padding:3px 8px;border:1px solid #ff6b6b;border-radius:10px;background:transparent;color:#ff6b6b}
+.dup-toggle:hover{background:rgba(255,107,107,.15)}
+.dup-toggle.on{background:rgba(255,107,107,.2);color:#fff;border-color:#fff}
+.star-3{color:#4ecca3}.star-2{color:#ffd93d}.star-1{color:#e94560}.star-0{color:#555}
+.aff-sym{font-weight:700;margin-left:2px}
+.aff-hi{color:#4ecca3}.aff-mid{color:#ffd93d}.aff-lo{color:#e94560}
+td.ob,td.op{white-space:nowrap;font-size:12px;text-align:center}
+.t-scenario{background:rgba(255,255,255,.08);color:#ccc}
+.t-scenario .s{color:#aaa}
+.gr-badge{font-size:9px;padding:1px 5px;border-radius:6px;margin-left:6px;font-weight:600;vertical-align:middle}
+.gr-1{background:rgba(78,204,163,.25);color:#4ecca3}
+.gr-2{background:rgba(255,217,61,.2);color:#ffd93d}
+.gr-3{background:rgba(170,170,187,.15);color:#aab}
+.gr-rest{background:rgba(233,69,96,.12);color:#e94560}
+tr.ret.row-data td,tr.ret.row-factors td{opacity:.5}
+tr.ret.row-data:hover td,tr.ret.row-data:hover+tr.row-factors td{opacity:.8}
+.ret-badge{font-size:9px;background:#533483;color:#c9a0dc;padding:1px 5px;border-radius:6px;margin-left:6px;font-weight:400;vertical-align:middle}
+.tog-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px}
+.tog-row:last-child{margin-bottom:0}
+.tog-label{color:#aab;min-width:80px}
+.tog-sw{position:relative;width:36px;height:20px;background:#2a2a4a;border-radius:10px;cursor:pointer;border:1px solid #3a3a5a;flex-shrink:0;transition:background .2s}
+.tog-sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;background:#666;border-radius:50%;transition:all .2s}
+.tog-sw.on{background:#0f7b5f;border-color:#4ecca3}
+.tog-sw.on::after{left:18px;background:#4ecca3}
+.tog-state{font-size:10px;color:#666;min-width:24px}
+.tog-sw.on+.tog-state{color:#4ecca3}
+.load-more{text-align:center;padding:12px}
+.load-more button{background:#16213e;border:1px solid #e94560;color:#e94560;padding:6px 20px;border-radius:6px;cursor:pointer;font-size:12px}
+.load-more button:hover{background:rgba(233,69,96,.15)}
+.load-more span{color:#aab;font-size:11px;margin-left:8px}
+</style></head><body>
+<div class="hdr">
+  <h1>Roster</h1><span class="cnt" id="cnt"></span>
+  <div class="panels">
+    <div class="panel" id="dup-panel">
+      <h3>Options</h3>
+      <div class="tog-row"><span class="tog-label">Glued</span><div class="tog-sw" id="ret-tog"></div><span class="tog-state" id="ret-st">OFF</span></div>
+      <div class="tog-row"><span class="tog-label">Own Only</span><div class="tog-sw" id="own-tog"></div><span class="tog-state" id="own-st">OFF</span></div>
+      <div class="tog-row"><span class="tog-label">Unsaved</span><div class="tog-sw" id="unsaved-tog"></div><span class="tog-state" id="unsaved-st">OFF</span></div>
+      <div class="dup-panel">
+        <label>Keep per group</label>
+        <select id="dup-keep">
+          <option value="0">All (off)</option>
+          <option value="1">Best 1</option>
+          <option value="2">Best 2</option>
+          <option value="3">Best 3</option>
+        </select>
+        <span class="dup-cnt" id="dup-cnt"></span>
+        <button class="dup-toggle" id="dup-tog">Show All</button>
+      </div>
+    </div>
+    <div class="panel" id="stat-panel">
+      <h3>Stats</h3>
+      <div class="search-wrap">
+        <input type="text" id="statsrch" placeholder="Add stat filter..." autocomplete="off">
+        <div class="dd" id="statdd"></div>
+      </div>
+      <div class="skill-filters" id="statf"></div>
+    </div>
+    <div class="panel" id="apt-panel">
+      <h3>Aptitude</h3>
+      <div class="search-wrap">
+        <input type="text" id="aptsrch" placeholder="Add aptitude filter..." autocomplete="off">
+        <div class="dd" id="aptdd"></div>
+      </div>
+      <div class="skill-filters" id="aptf"></div>
+    </div>
+    <div class="panel" id="chara-panel">
+      <h3>Character</h3>
+      <div class="search-wrap">
+        <input type="text" id="csrch" placeholder="Filter by character..." autocomplete="off">
+        <div class="dd" id="cdd"></div>
+      </div>
+      <div class="chara-filters" id="cf"></div>
+    </div>
+    <div class="panel" id="skill-panel">
+      <h3>Skills</h3>
+      <div class="search-wrap">
+        <input type="text" id="ssrch" placeholder="Add skill filter..." autocomplete="off">
+        <div class="dd" id="sdd"></div>
+      </div>
+      <div class="skill-filters" id="sf"></div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <table><thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table>
+  <div class="nope" id="nope" style="display:none">No characters match.</div>
+  <div class="load-more" id="lm" style="display:none"><button id="lm-btn">Load more</button><span id="lm-cnt"></span></div>
+</div>
+<script>const D=%%DATA%%;</script>
+<script>%%SCRIPT%%</script>
+</body></html>

@@ -1,0 +1,64 @@
+{
+  "id": 175,
+  "name": "Super Creek",
+  "outfit": "[Murmuring Stream]",
+  "score": 8343,
+  "stats": {
+    "spd": 889,
+    "sta": 381,
+    "pow": 871,
+    "int": 398,
+    "gut": 462
+  },
+  "g1": 6,
+  "wsk": 13,
+  "owsk": 1,
+  "fav": 0,
+  "date": "2025-07-28 02:22",
+  "own_factors": [
+    { "name": "Power", "stars": 3, "cat": "stat" },
+    { "name": "Long", "stars": 1, "cat": "aptitude" },
+    { "name": "Corner Adept \u25cb", "stars": 2, "cat": "skill" }
+  ],
+  "own_blue": { "type": "Power", "stars": 3 },
+  "own_pink": { "type": "Long", "stars": 1 },
+  "affinity": 79,
+  "aff_detail": [17, 35, 27],
+  "parents": [
+    {
+      "name": "Maruzensky",
+      "outfit": "[Formula R]",
+      "rental": false,
+      "factors": [
+        { "name": "Power", "stars": 1, "cat": "stat" },
+        { "name": "Front Runner", "stars": 2, "cat": "aptitude" },
+        { "name": "Red Shift/LP1211-M", "stars": 2, "cat": "charuniq" },
+        { "name": "Yasuda Kinen", "stars": 2, "cat": "race" },
+        { "name": "Asahi Hai F.S.", "stars": 2, "cat": "race" },
+        { "name": "Corner Adept \u25cb", "stars": 2, "cat": "skill" }
+      ]
+    },
+    {
+      "name": "Oguri Cap",
+      "outfit": "[Starlight Beat]",
+      "rental": true,
+      "factors": [
+        { "name": "Power", "stars": 3, "cat": "stat" },
+        { "name": "Medium", "stars": 2, "cat": "aptitude" },
+        { "name": "Triumphant Pulse", "stars": 1, "cat": "charuniq" },
+        { "name": "NHK Mile C.", "stars": 1, "cat": "race" },
+        { "name": "Yasuda Kinen", "stars": 2, "cat": "race" },
+        { "name": "Tenno Sho (Autumn)", "stars": 1, "cat": "race" },
+        { "name": "Champions C.", "stars": 1, "cat": "race" },
+        { "name": "Arima Kinen", "stars": 1, "cat": "race" },
+        { "name": "Straightaway Recovery", "stars": 2, "cat": "skill" },
+        { "name": "Hydrate", "stars": 2, "cat": "skill" },
+        { "name": "Lone Wolf", "stars": 2, "cat": "skill" },
+        { "name": "URA Finale", "stars": 1, "cat": "unique" }
+      ]
+    }
+  ],
+  "first_seen": "2026-02-24T11:51:31",
+  "last_seen": "2026-03-03T15:33:07",
+  "retired": 1
+}
